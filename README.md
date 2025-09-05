@@ -1,40 +1,155 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# AI Image Generator
+
+A modern, responsive AI image generator built with Next.js and Hugging Face's free API. Generate stunning images from text prompts using various AI models.
+
+## Features
+
+- 🎨 **Multiple AI Models**: Choose from different Stable Diffusion models
+- 🖼️ **Flexible Image Sizes**: Square, landscape, and portrait orientations
+- 🔢 **Batch Generation**: Generate 1-4 images at once
+- 📱 **Responsive Design**: Works perfectly on desktop and mobile
+- ⚡ **Fast Generation**: Optimized for quick image creation
+- 🎲 **Random Prompts**: Get inspired with sample prompts
+- 💾 **Download Images**: Save generated images directly
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+
+- A Hugging Face account and API key
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <your-repo-url>
+   cd ai-image-generator
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+
+   ```bash
+   cp .env.local.example .env.local
+   ```
+
+   Edit `.env.local` and add your Hugging Face API key:
+
+   ```
+   HUGGINGFACE_API_KEY=your_actual_api_key_here
+   ```
+
+4. **Get your Hugging Face API key**
+
+   - Go to [Hugging Face Settings](https://huggingface.co/settings/tokens)
+   - Create a new token with "Read" permissions
+   - Copy the token to your `.env.local` file
+
+5. **Run the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+6. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## Usage
+
+1. **Enter a prompt**: Describe the image you want to generate
+2. **Choose settings**:
+   - **Model**: Select from available AI models
+   - **Images**: Choose how many images to generate (1-4)
+   - **Size**: Pick the image dimensions
+3. **Generate**: Click the "Generate" button
+4. **Download**: Hover over generated images and click the download button
+
+## Available Models
+
+- **Stable Diffusion XL**: High-quality image generation (recommended)
+- **Stable Diffusion v1.5**: Fast and reliable generation
+- **Stable Diffusion v1.4**: Classic stable diffusion
+
+## Image Sizes
+
+- **Square (1:1)**: 512x512px or 1024x1024px
+- **Landscape (3:2)**: 768x512px
+- **Portrait (2:3)**: 512x768px
+
+## Project Structure
+
+```
+ai-image-generator/
+├── app/                    # Next.js App Router
+│   ├── api/generate/      # API endpoint for image generation
+│   ├── layout.jsx         # Root layout
+│   ├── page.jsx           # Main page
+│   └── globals.css        # Global styles
+├── components/            # Reusable React components
+│   ├── Button/
+│   ├── ControlsBar/
+│   ├── IconButton/
+│   ├── ImageGrid/
+│   ├── PromptForm/
+│   └── Select/
+├── lib/                   # Utility functions
+│   ├── models.js          # Available AI models
+│   ├── prompts.js         # Sample prompts
+│   ├── sizeMap.js         # Image size options
+│   └── validate.js        # Input validation
+└── public/                # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API Usage
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+The application uses Hugging Face's Inference API. The free tier includes:
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+- Limited requests per month
+- Queue-based processing
+- Various AI models available
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Troubleshooting
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Common Issues
 
-## Learn More
+1. **"Failed to generate images" error**
 
-To learn more about Next.js, take a look at the following resources:
+   - Check your Hugging Face API key
+   - Ensure you have remaining API credits
+   - Try a different model
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+2. **Images not loading**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   - Check your internet connection
+   - Verify the API key is correct
+   - Try refreshing the page
 
-## Deploy on Vercel
+3. **Slow generation**
+   - Free tier has queue delays
+   - Try during off-peak hours
+   - Consider upgrading to a paid plan
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contributing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## Acknowledgments
+
+- [Hugging Face](https://huggingface.co/) for providing the AI models
+- [Next.js](https://nextjs.org/) for the React framework
+- [Stable Diffusion](https://stability.ai/) for the image generation models

@@ -1,0 +1,96 @@
+.container {
+  width: 100%;
+}
+
+.inputContainer {
+  position: relative;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.inputContainer:hover {
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.inputContainer.focused {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 12px;
+  padding-right: 50px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #374151;
+  background: transparent;
+  resize: none;
+  font-family: inherit;
+  min-height: 70px;
+}
+
+.textarea::placeholder {
+  color: #9ca3af;
+}
+
+.textarea:disabled {
+  background-color: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.actions {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+/* Tablet styles */
+@media (min-width: 640px) {
+  .inputContainer {
+    border-radius: 14px;
+  }
+  
+  .textarea {
+    padding: 14px;
+    padding-right: 55px;
+    font-size: 15px;
+    min-height: 75px;
+  }
+  
+  .actions {
+    right: 10px;
+    gap: 8px;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 768px) {
+  .inputContainer {
+    border-radius: 16px;
+  }
+  
+  .textarea {
+    padding: 16px;
+    padding-right: 60px;
+    font-size: 16px;
+    min-height: 80px;
+  }
+  
+  .actions {
+    right: 12px;
+  }
+}
